@@ -1,0 +1,37 @@
+<nav class="px-4 md:px-10 py-3 flex items-center justify-between sticky top-0 bg-white z-20 shadow-sm">
+    <div class="flex items-center gap-6">
+        <img class="w-12 h-10 md:w-16 md:h-12 object-cover rounded" src="../../../assets/red-bus-with-word-bus-it_600323-482.avif" alt="Tedbus Logo">
+        <div class="hidden md:flex items-center gap-3 text-sm font-medium text-gray-700">
+            <span class="px-3 py-2 rounded-lg bg-red-50 text-red-600">Bus Tickets</span>
+            <span class="px-3 py-2 rounded-lg hover:bg-gray-100 cursor-pointer">Cab Rental</span>
+            <span class="px-3 py-2 rounded-lg hover:bg-gray-100 cursor-pointer">Train Tickets</span>
+        </div>
+    </div>
+
+    <div class="flex items-center gap-3">
+        <div id="google-btn" *ngIf="!isloggedIn"></div>
+
+        <div class="hidden md:flex items-center gap-2" *ngIf="isloggedIn">
+            <button class="flex items-center gap-2 h-10 px-3 rounded-lg hover:bg-gray-100" [matMenuTriggerFor]="menu">
+                <i class="fa-regular fa-user text-[#4a4a4a]"></i>
+                <span>Account</span>
+                <i class="fa-solid fa-angle-down text-[#4a4a4a]"></i>
+            </button>
+            <mat-menu #menu="matMenu">
+                <button mat-menu-item>My Trips</button>
+                <button mat-menu-item>Wallet/Cards</button>
+                <button mat-menu-item (click)="navigate('/profile')">My Profile</button>
+                <button mat-menu-item (click)="handlelogout()">Sign Out</button>
+            </mat-menu>
+        </div>
+
+        <select (change)="changeLang($event)" class="h-10 px-2 border border-gray-200 rounded-md text-sm">
+            <option value="en">English</option>
+            <option value="hi">हिंदी</option>
+        </select>
+
+        <button (click)="toggleTheme()" class="h-10 px-3 rounded-md bg-gray-100 hover:bg-gray-200 text-sm">
+            {{ isDark ? 'Light Mode' : 'Dark Mode' }}
+        </button>
+    </div>
+</nav>

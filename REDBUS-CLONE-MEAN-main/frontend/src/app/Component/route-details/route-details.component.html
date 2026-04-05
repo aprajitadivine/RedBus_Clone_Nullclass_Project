@@ -1,0 +1,60 @@
+<h2>⭐ Reviews</h2>
+
+<div>
+  <button (click)="changeSort('latest')">Latest</button>
+  <button (click)="changeSort('most-helpful')">Most Helpful</button>
+</div>
+
+<!-- Add Review -->
+<div>
+  <label>Rating:</label>
+  <select [(ngModel)]="newReview.rating">
+    <option *ngFor="let r of [1,2,3,4,5]" [value]="r">
+      {{ r }} ⭐
+    </option>
+  </select>
+
+  <textarea [(ngModel)]="newReview.comment"
+    placeholder="Write your review"></textarea>
+
+  <input
+    [(ngModel)]="newReview.photos"
+    placeholder="Photo URLs (comma separated)"
+  />
+
+  <button (click)="submitReview()">Submit</button>
+</div>
+
+<hr>
+
+<!-- Show Reviews -->
+<div *ngFor="let r of reviews" class="review-card">
+  <h4>{{ r.username }}</h4>
+  <p>⭐ {{ r.rating }}</p>
+  <p>{{ r.comment }}</p>
+  <p>Helpful: {{ r.helpfulVotes || 0 }}</p>
+
+  <div *ngIf="r.photos?.length">
+    <img
+      *ngFor="let photo of r.photos"
+      [src]="photo"
+      alt="review-photo"
+      style="width: 120px; margin-right: 8px; border-radius: 8px;"
+    />
+  </div>
+
+  <button (click)="markHelpful(r._id)">Helpful</button>
+  <button (click)="flagReview(r._id)">Flag</button>
+
+  <div style="margin-top: 8px;">
+    <input
+      [(ngModel)]="replyDraft[r._id]"
+      placeholder="Reply to this review"
+    />
+    <button (click)="reply(r._id)">Reply</button>
+  </div>
+
+  <div *ngFor="let reply of r.replies" style="margin-left: 16px; margin-top: 6px;">
+    <b>{{ reply.username }}:</b> {{ reply.message }}
+  </div>
+</div>

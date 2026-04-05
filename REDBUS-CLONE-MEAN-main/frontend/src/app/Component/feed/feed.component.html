@@ -1,0 +1,8 @@
+<div *ngFor="let post of posts" class="card">
+  <h3>{{ post.title }}</h3>
+  <p>{{ post.content }}</p>
+
+  <img *ngIf="post.imageUrl" [src]="post.imageUrl" width="300">
+
+  <button (click)="like(post._id)">❤️ Like ({{ post.likes }})</button>
+</div>

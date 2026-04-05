@@ -1,0 +1,11 @@
+<div class="controls">
+  <input [(ngModel)]="origin" placeholder="Start Location">
+  <input [(ngModel)]="destination" placeholder="Destination">
+
+  <input #wp placeholder="Add Waypoint">
+  <button (click)="addWaypoint(wp.value)">Add Stop</button>
+
+  <button (click)="calculateRoute()">Plan Route</button>
+</div>
+
+<google-map height="500px" width="100%"></google-map>

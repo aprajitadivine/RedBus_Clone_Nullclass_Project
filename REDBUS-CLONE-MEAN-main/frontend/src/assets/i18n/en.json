@@ -1,0 +1,31 @@
+{
+  "HOME": "Home",
+  "BOOK": "Book Ticket",
+  "LOGIN": "Login",
+  "LOGOUT": "Logout",
+  "WELCOME": "Welcome to TedBus",
+  "POST": "Create Post",
+  "LIKE": "Like",
+  "COMMENT": "Comment"
+
+  "NAV": {
+    "HOME": "Home",
+    "BOOK": "Book Ticket",
+    "LOGIN": "Login",
+    "LOGOUT": "Logout"
+  },
+  "HOME": {
+    "WELCOME": "Welcome to TedBus",
+    "SUBTITLE": "Share your travel stories with the world"
+  },
+  "POST": {
+    "CREATE": "Create Post",
+    "LIKE": "Like",
+    "COMMENT": "Comment"
+  },
+  "NOTIFICATION": {
+    "BOOKED": "Your booking is confirmed!",
+    "CANCELLED": "Your booking has been cancelled."
+  }
+}
+
